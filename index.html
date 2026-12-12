@@ -69,13 +69,10 @@ var LET=[
 {t:"¡Obrigado, Lisboa!",b:"Último vuelo. El piloto confesó que los esperó «por pura intuición», y el pastel de nata de despedida ayudó. Terceira los espera con hortensias, vacas tranquilas y una casa con las luces encendidas.",s:"— Portão LIS, a punto de cerrar"}];
 var S={L:0,o:0,D:1,time:0,stu:0,bo:0,gl:0,it:[],sp:1,pt:1,say:null,nx:2,stop:0,stk:"",s2:0,star:{L:0,p:.5,got:false},stDue:null,ks:0,inv:0,bor:0,bs:[],tx:0,px:0,fl:0,t:0,mode:"idle",et:0,en:0,shown:false,pp:{x:0,y:0,s:1}};
 var aud=null,muted=false,mu=$("mu");
-var started=false,fb=false;
-function mkAud(s){var a=new Audio();a.preload="auto";a.loop=true;a.volume=.55;a.setAttribute("playsinline","");a.src=s;return a}
-try{var bin=atob(A.music.split(",")[1]),u8=new Uint8Array(bin.length);for(var z=0;z<bin.length;z++)u8[z]=bin.charCodeAt(z);aud=mkAud(URL.createObjectURL(new Blob([u8],{type:"audio/mpeg"})))}catch(e){aud=mkAud(A.music)}
-aud.addEventListener("error",function(){if(!fb){fb=true;aud.src=A.music;aud.load();if(started&&!muted)aud.play().catch(function(){})}else{mu.textContent="🔇"}});
-function music(){started=true;if(aud&&!muted)aud.play().catch(function(){})}
+try{var b64=A.music.split(",")[1],bin=atob(b64),u8=new Uint8Array(bin.length);for(var z=0;z<bin.length;z++)u8[z]=bin.charCodeAt(z);aud=new Audio(URL.createObjectURL(new Blob([u8],{type:"audio/mpeg"})));aud.loop=true;aud.volume=.55}catch(e){aud=null;mu.style.display="none"}
+var last=0,keys={};
+function music(){if(aud&&!muted)aud.play().catch(function(){})}
 mu.onclick=function(){muted=!muted;mu.textContent=muted?"🔇":"🔊";if(aud){if(muted)aud.pause();else aud.play().catch(function(){})}};
-["pointerdown","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,function(){if(started&&aud&&aud.paused&&!muted)aud.play().catch(function(){})},true)});
 document.addEventListener("visibilitychange",function(){if(!aud)return;if(document.hidden)aud.pause();else music()});
 
 function resize(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!S.px)S.px=S.tx=W/2}
